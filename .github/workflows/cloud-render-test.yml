@@ -1,0 +1,69 @@
+name: OpenMontage Zero-Cost Cloud Render Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: openmontage-zero-cost
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: remotion-composer/package-lock.json
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install minimal Python and contract dependencies
+        run: |
+          python -m pip install --upgrade "pip>=26.2.2"
+          python -m pip install "pyyaml>=6.0" "pydantic>=2.0" "jsonschema>=4.20" "python-dotenv>=1.0" "Pillow>=10.0" "numpy>=1.24" "requests>=2.31" "certifi>=2026.10.19" "pytest>=8.0" "pytest-asyncio>=0.23" "httpx>=0.24" "websockets>=14.0"
+
+      - name: Install Remotion dependencies
+        run: cd remotion-composer && npm ci
+
+      - name: Provision Remotion Chromium
+        run: cd remotion-composer && npx remotion browser ensure
+
+      - name: Verify render prerequisites
+        run: |
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          node --version
+          npm --version
+          cd remotion-composer
+          npx remotion --version
+
+      - name: Run contract validation
+        run: python -m pytest tests/contracts/test_phase0_contracts.py tests/contracts/test_phase1_contracts.py -q
+
+      - name: Render approved zero-key 20-second test
+        run: bash cloud/render-test.sh
+
+      - name: Upload MP4 and project artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: openmontage-cloud-test
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            projects/demos/renders/*.mp4
+            projects/demos/renders/*.json
