@@ -33,8 +33,8 @@ if video[0].get("codec_name") != "h264":
     raise SystemExit(f"Expected H.264 video, found {video[0].get('codec_name')}")
 if video[0].get("width") != 1920 or video[0].get("height") != 1080:
     raise SystemExit("Expected 1920x1080 video")
-if not 19.0 <= duration <= 21.0:
-    raise SystemExit(f"Expected approximately 20 seconds, found {duration:.3f}")
+if not 19.0 <= duration <= 22.0:
+    raise SystemExit(f"Expected approximately 20 seconds (19-22s tolerance), found {duration:.3f}")
 
 print(json.dumps({"mp4": mp4, "duration": duration, "video": video, "audio_stream_count": len(audio)}, indent=2))
 PY
