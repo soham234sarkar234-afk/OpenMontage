@@ -9,11 +9,11 @@ python -m pip install --upgrade edge-tts
 python cloud/generate-salon-audio.py
 # Original low-volume ambient bed, synthesized locally (no stock music).
 ffmpeg -hide_banner -loglevel error -y \
-  -f lavfi -i "aevalsrc=0.20*sin(2*PI*110*t)+0.13*sin(2*PI*164.81*t)+0.10*sin(2*PI*220*t)+0.05*sin(2*PI*329.63*t):s=44100:d=600" \
-  -af "lowpass=f=900,afade=t=in:st=0:d=4,afade=t=out:st=590:d=10,volume=0.12" \
+  -f lavfi -i "aevalsrc=0.20*sin(2*PI*110*t)+0.13*sin(2*PI*164.81*t)+0.10*sin(2*PI*220*t)+0.05*sin(2*PI*329.63*t):s=44100:d=816" \
+  -af "lowpass=f=900,afade=t=in:st=0:d=4,afade=t=out:st=806:d=10,volume=0.12" \
   -c:a libmp3lame -b:a 96k "$PUB/salon-ambient.mp3"
 cd "$ROOT/remotion-composer"
-npx remotion render src/index.tsx SalonStartup "$OUT/smart-salon-business-10min.mp4" --codec h264 --crf 19 --concurrency 2
+npx remotion render src/index.tsx SalonStartup "$OUT/smart-salon-business-full.mp4" --codec h264 --crf 19 --concurrency 2
 ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height -of json "$OUT/smart-salon-business-10min.mp4" > "$OUT/render-report.json"
 python - "$OUT/render-report.json" <<'PY'
 import json,sys
@@ -23,7 +23,7 @@ a=[s for s in p["streams"] if s["codec_type"]=="audio"]
 d=float(p["format"]["duration"])
 assert len(v)==1 and v[0]["codec_name"]=="h264" and (v[0]["width"],v[0]["height"])==(1920,1080)
 assert len(a)>=1, f"Expected a mixed narration/music audio stream, found {len(a)}"
-assert 598<=d<=602, f"Expected 10 minutes, got {d}"
+assert 814<=d<=818, f"Expected 13.6-minute full narration render, got {d}"
 print(json.dumps({"duration":d,"resolution":"1920x1080","audio_streams":len(a),"bytes":p["format"]["size"]},indent=2))
 PY
 sha256sum "$OUT/smart-salon-business-10min.mp4"
