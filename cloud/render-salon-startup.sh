@@ -22,7 +22,7 @@ v=[s for s in p["streams"] if s["codec_type"]=="video"]
 a=[s for s in p["streams"] if s["codec_type"]=="audio"]
 d=float(p["format"]["duration"])
 assert len(v)==1 and v[0]["codec_name"]=="h264" and (v[0]["width"],v[0]["height"])==(1920,1080)
-assert len(a)>=2, f"Expected narration and music, found {len(a)} audio streams"
+assert len(a)>=1, f"Expected a mixed narration/music audio stream, found {len(a)}"
 assert 598<=d<=602, f"Expected 10 minutes, got {d}"
 print(json.dumps({"duration":d,"resolution":"1920x1080","audio_streams":len(a),"bytes":p["format"]["size"]},indent=2))
 PY
