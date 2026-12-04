@@ -4,21 +4,34 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 COMPOSER_DIR="$ROOT_DIR/remotion-composer"
 OUTPUT_DIR="$ROOT_DIR/projects/demos/renders"
+SILENT_FILE="$OUTPUT_DIR/serene-moonlight-silent.mp4"
 OUTPUT_FILE="$OUTPUT_DIR/serene-moonlight-60s.mp4"
+AUDIO_FILE="$OUTPUT_DIR/moonlight-ambience.wav"
 
 mkdir -p "$OUTPUT_DIR"
 cd "$COMPOSER_DIR"
 
 echo "Rendering original 60-second 2D moonlit fantasy scene..."
-npx remotion render src/index.tsx SereneMoonlight "$OUTPUT_FILE" \
+npx remotion render src/index.tsx SereneMoonlight "$SILENT_FILE" \
   --codec h264 \
   --crf 18 \
   --concurrency 2
 
-if [[ ! -s "$OUTPUT_FILE" ]]; then
-  echo "Render did not produce the expected MP4: $OUTPUT_FILE" >&2
+if [[ ! -s "$SILENT_FILE" ]]; then
+  echo "Render did not produce the expected silent MP4: $SILENT_FILE" >&2
   exit 1
 fi
+
+echo "Creating original relaxing ambient music, soft grass footsteps, distant crickets and gentle chimes..."
+python3 "$ROOT_DIR/cloud/create-moonlight-audio.py" "$AUDIO_FILE"
+
+echo "Mixing soundtrack into the final MP4..."
+ffmpeg -hide_banner -loglevel error -y \
+  -i "$SILENT_FILE" -i "$AUDIO_FILE" \
+  -map 0:v:0 -map 1:a:0 \
+  -c:v copy -c:a aac -b:a 192k \
+  -af "afade=t=in:st=0:d=2.5,afade=t=out:st=57:d=3,volume=1.0" \
+  -t 60 -movflags +faststart "$OUTPUT_FILE"
 
 PROBE_FILE="$(mktemp)"
 trap 'rm -f "$PROBE_FILE"' EXIT
