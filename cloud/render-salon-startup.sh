@@ -14,7 +14,7 @@ ffmpeg -hide_banner -loglevel error -y \
   -c:a libmp3lame -b:a 96k "$PUB/salon-ambient.mp3"
 cd "$ROOT/remotion-composer"
 npx remotion render src/index.tsx SalonStartup "$OUT/smart-salon-business-full.mp4" --codec h264 --crf 19 --concurrency 2
-ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height -of json "$OUT/smart-salon-business-10min.mp4" > "$OUT/render-report.json"
+ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height -of json "$OUT/smart-salon-business-full.mp4" > "$OUT/render-report.json"
 python - "$OUT/render-report.json" <<'PY'
 import json,sys
 p=json.load(open(sys.argv[1],encoding="utf-8"))
@@ -26,4 +26,4 @@ assert len(a)>=1, f"Expected a mixed narration/music audio stream, found {len(a)
 assert 814<=d<=818, f"Expected 13.6-minute full narration render, got {d}"
 print(json.dumps({"duration":d,"resolution":"1920x1080","audio_streams":len(a),"bytes":p["format"]["size"]},indent=2))
 PY
-sha256sum "$OUT/smart-salon-business-10min.mp4"
+sha256sum "$OUT/smart-salon-business-full.mp4"
