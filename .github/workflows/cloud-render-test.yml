@@ -2,6 +2,15 @@ name: OpenMontage Zero-Cost Cloud Render Test
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cloud-render-test.yml"
+      - "cloud/render-salon-startup.sh"
+      - "cloud/generate-salon-audio.py"
+      - "projects/salon-startup/**"
+      - "remotion-composer/src/SalonStartup.tsx"
+      - "remotion-composer/src/Root.tsx"
 
 permissions:
   contents: read
@@ -61,6 +70,9 @@ jobs:
       - name: Render one-minute serene moonlit fantasy test
         run: bash cloud/render-serene-moonlight.sh
 
+      - name: Render 10-minute Smart Salon production
+        run: bash cloud/render-salon-startup.sh
+
       - name: Upload MP4 and project artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -70,3 +82,6 @@ jobs:
           path: |
             projects/demos/renders/*.mp4
             projects/demos/renders/*.json
+            projects/salon-startup/renders/*.mp4
+            projects/salon-startup/renders/*.json
+            projects/salon-startup/script-hi.md
