@@ -1,6 +1,7 @@
 import { Composition, CalculateMetadataFunction } from "remotion";
 import { Explainer, ExplainerProps } from "./Explainer";
 import { SereneMoonlight } from "./SereneMoonlight";
+import { SalonStartup } from "./SalonStartup";
 import {
   CinematicRenderer,
   calculateCinematicMetadata,
@@ -137,6 +138,15 @@ const calculateMetadata: CalculateMetadataFunction<ExplainerProps> = async ({
 export const Root: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SalonStartup"
+        component={SalonStartup}
+        durationInFrames={30 * 600}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{}}
+      />
       <Composition
         id="SereneMoonlight"
         component={SereneMoonlight}
