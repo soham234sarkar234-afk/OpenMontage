@@ -62,3 +62,11 @@ Break-even का मतलब है वह स्तर जहाँ कमा
 6. AI hairstyle preview, booking assistant, marketing and analytics.
 7. Surprise: AI Local Demand Scanner.
 8. Risks, practical checklist and STARTUP CTA.
+
+
+## Sources to verify before publication
+- ThePrint, salon market size using government survey data: https://theprint.in/economy/a-salon-in-every-lane-but-whos-making-the-money-the-real-queens-of-indias-rs-59000-crore-beauty-boom/3106359/
+- Microsoft Research, *Working with AI*: https://www.microsoft.com/en-us/research/publication/working-with-ai-measuring-the-occupational-implications-of-generative-ai/
+- Basic barber shop setup cost guide: https://bizgame.app/blog/how-to-start-hair-salon-business-in-india/
+- Salon setup cost range guide: https://thesaral.com/salon/cost-to-open-a-salon
+- YouTube synthetic/altered content disclosure policy: https://support.google.com/youtube/answer/14328491
