@@ -1,5 +1,9 @@
 name: OpenMontage Zero-Cost Cloud Render Test
 
+concurrency:
+  group: openmontage-main-cloud-render
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
