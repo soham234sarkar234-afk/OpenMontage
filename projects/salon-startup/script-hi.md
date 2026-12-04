@@ -1,6 +1,6 @@
 # Smart Salon Business — Hindi Production Script
 
-**Target duration:** 10 minutes  
+**Target duration:** Approximately 14 minutes (full narration; no detail removed)  
 **Voice:** Hindi, conversational male neural voice  
 **Visual approach:** Original animated explainer graphics, financial breakdowns, and AI-use-case visualizations.
 
