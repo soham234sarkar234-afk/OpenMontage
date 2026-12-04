@@ -50,7 +50,7 @@ jobs:
           node --version
           npm --version
           cd remotion-composer
-          npx remotion --version
+          npx remotion versions
 
       - name: Run contract validation
         run: python -m pytest tests/contracts/test_phase0_contracts.py tests/contracts/test_phase1_contracts.py -q
