@@ -7,7 +7,7 @@ TEXT=ROOT/"projects/salon-startup/narration-hi.txt"
 OUT=ROOT/"remotion-composer/public/salon-hindi-voice.mp3"
 
 async def main():
-    paragraphs=[p.strip() for p in TEXT.read_text(encoding="utf-8").split("\\n\\n") if p.strip()]
+    paragraphs=[p.strip() for p in TEXT.read_text(encoding="utf-8").splitlines() if p.strip()]
     with tempfile.TemporaryDirectory(prefix="salon-tts-") as tmpdir:
         tmp=pathlib.Path(tmpdir)
         files=[]
@@ -21,7 +21,7 @@ async def main():
         lines=[]
         for f in files:
             lines.extend([f"file '{f}'",f"file '{silence}'"])
-        listing.write_text("\\n".join(lines)+"\\n",encoding="utf-8")
+        listing.write_text("\n".join(lines)+"\n",encoding="utf-8")
         OUT.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(listing),"-c:a","libmp3lame","-b:a","128k",str(OUT)],check=True)
 asyncio.run(main())
