@@ -32,6 +32,7 @@ ffmpeg -hide_banner -loglevel error -y \
   -c:v copy -c:a aac -b:a 192k \
   -af "afade=t=in:st=0:d=2.5,afade=t=out:st=57:d=3,volume=1.0" \
   -t 60 -movflags +faststart "$OUTPUT_FILE"
+rm -f "$SILENT_FILE" "$AUDIO_FILE"
 
 PROBE_FILE="$(mktemp)"
 trap 'rm -f "$PROBE_FILE"' EXIT
