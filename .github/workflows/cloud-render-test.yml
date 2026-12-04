@@ -58,6 +58,9 @@ jobs:
       - name: Render approved zero-key 20-second test
         run: bash cloud/render-test.sh
 
+      - name: Render one-minute serene moonlit fantasy test
+        run: bash cloud/render-serene-moonlight.sh
+
       - name: Upload MP4 and project artifacts
         uses: actions/upload-artifact@v4
         with:
