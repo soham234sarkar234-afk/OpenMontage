@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import asyncio, pathlib, subprocess, tempfile
+import asyncio, pathlib, subprocess, tempfile, time
 import edge_tts
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -13,7 +13,18 @@ async def main():
         files=[]
         for i, paragraph in enumerate(paragraphs):
             target=tmp/f"part-{i:03d}.mp3"
-            await edge_tts.Communicate(paragraph, voice="hi-IN-MadhurNeural", rate="-4%", volume="+0%", pitch="+0Hz").save(str(target))
+            last_error = None
+            for attempt in range(3):
+                try:
+                    await edge_tts.Communicate(paragraph, voice="hi-IN-MadhurNeural", rate="-4%", volume="+0%", pitch="+0Hz").save(str(target))
+                    last_error = None
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    if attempt < 2:
+                        await asyncio.sleep(4 * (attempt + 1))
+            if last_error:
+                raise RuntimeError(f"Hindi TTS failed for paragraph {i}; no silent or broken audio will be rendered") from last_error
             files.append(target)
         silence=tmp/"pause.mp3"
         subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","anullsrc=r=24000:cl=mono","-t","0.22","-c:a","libmp3lame","-b:a","64k",str(silence)],check=True)
