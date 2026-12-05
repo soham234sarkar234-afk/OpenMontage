@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/cloud-render-test.yml"
+      - "cloud/generate-salon-3d-assets.py"
       - "cloud/render-salon-startup.sh"
       - "cloud/generate-salon-audio.py"
       - "projects/salon-startup/**"
@@ -45,7 +46,7 @@ jobs:
       - name: Install FFmpeg and Hindi fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          sudo apt-get install -y ffmpeg blender fonts-noto-core fonts-noto-extra
           sudo fc-cache -f
 
       - name: Install minimal Python and contract dependencies
@@ -77,7 +78,7 @@ jobs:
       - name: Render one-minute serene moonlit fantasy test
         run: bash cloud/render-serene-moonlight.sh
 
-      - name: Render full Smart Salon production (13.6 min)
+      - name: Render revised 3D salon explainer (9 min)
         run: bash cloud/render-salon-startup.sh
 
       - name: Upload MP4 and project artifacts

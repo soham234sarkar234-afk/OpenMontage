@@ -53,7 +53,7 @@ def cyl(name,loc,radius,depth,m,vertices=32,rot=None):
 def sphere(name,loc,scale,m):
  bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=16,radius=1,location=loc); o=bpy.context.object; o.name=name; o.scale=scale; assign(o,m); bpy.ops.object.shade_smooth(); return o
 
-def text3d(body,loc,size,m,rot=(0,0,0)):
+def text3d(body,loc,size,m,rot=(math.radians(90),0,0)):
  cu=bpy.data.curves.new("3D label","FONT"); cu.body=body; cu.size=size; cu.extrude=.012; cu.bevel_depth=.003
  ob=bpy.data.objects.new(body,cu); bpy.context.collection.objects.link(ob); ob.location=loc; ob.rotation_euler=rot; assign(ob,m); return ob
 
@@ -115,7 +115,7 @@ def salon_set(kind,a,b,c,dark,cream,steel):
  sphere("Pendant glow",(2,0,4.58),(.34,.34,.18),cream)
  person(1.7,-1.1,c,b,cream,dark)
 
-def render(kind):
+def render(kind,variant):
  cam,a,b,c,dark,cream,steel=setup(kind)
  sc=bpy.context.scene
  if kind in ("hook","cta","risks"):
@@ -177,12 +177,15 @@ def render(kind):
   for x,y in [(-1.2,.7),(.8,1.2),(1.4,-.6),(-.7,-1.2)]: sphere("Demand signal",(x,y,.9),(.18,.18,.18),c)
   text3d("FIND THE GAP",(-2.5,2.1,3.7),.5,cream)
  # Camera composition differs by topic; animate-like depth from perspective and shadow.
- cam.location=(7.8,-11.8,7.0); point_camera(cam,(0,0,1.35))
- if kind in ("market","location"): cam.location=(8,-13,9)
- if kind in ("expenses","revenue","scenarios","analytics","budget"): cam.location=(6,-12,7.8)
- sc.render.filepath=os.path.join(OUT,kind+".png")
+ angles=[(7.8,-11.8,7.0),(-8.8,-10.5,6.6),(0.0,-14.0,9.2)]
+ cam.location=angles[variant]
+ if kind in ("market","location"): cam.location=[(8,-13,9),(-9,-11,7),(0,-15,10)][variant]
+ if kind in ("expenses","revenue","scenarios","analytics","budget"): cam.location=[(6,-12,7.8),(-7,-11,6.2),(0,-14,9.5)][variant]
+ point_camera(cam,(0,0,1.35))
+ sc.render.filepath=os.path.join(OUT,f"{kind}-{variant+1}.png")
  sc.render.image_settings.file_format="PNG"
  bpy.ops.render.render(write_still=True)
  print("Rendered",kind,sc.render.filepath)
 
-for name in PALETTES: render(name)
+for name in PALETTES:
+ for variant in range(3): render(name,variant)
