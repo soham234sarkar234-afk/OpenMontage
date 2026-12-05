@@ -1,4 +1,4 @@
-name: OpenMontage Zero-Cost Cloud Render Test
+name: Arohan Tech Salon Explainer — English Visuals Hindi Voice
 
 concurrency:
   group: openmontage-main-cloud-render
@@ -77,7 +77,7 @@ jobs:
       - name: Render one-minute serene moonlit fantasy test
         run: bash cloud/render-serene-moonlight.sh
 
-      - name: Render 10-minute Smart Salon production
+      - name: Render full Smart Salon production (13.6 min)
         run: bash cloud/render-salon-startup.sh
 
       - name: Upload MP4 and project artifacts
