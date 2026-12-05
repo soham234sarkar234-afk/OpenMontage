@@ -1,5 +1,5 @@
 import React from "react";
-import { Img } from "remotion";
+import { Salon3D } from "./Salon3D";
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 type Scene = {start:number;duration:number;kicker:string;title:string;subtitle:string;tag:string;bullets:string[];kind:string};
@@ -56,7 +56,7 @@ const SceneCard:React.FC<{scene:Scene}> = ({scene}) => {
  const drift=Math.sin(frame/34)*14;
  const accent=scene.kind==="expenses"||scene.kind==="budget"?C.gold:scene.kind==="revenue"||scene.kind==="scenarios"?C.green:scene.kind==="hairstyle"||scene.kind==="booking"?C.pink:C.cyan;
  return <AbsoluteFill style={{background:"#06111F",color:C.white,fontFamily:font,overflow:"hidden",opacity}}>
-  <AbsoluteFill style={{transform:`scale(${zoom}) translateY(${drift}px)`,filter:"saturate(1.25) contrast(1.05)"}}><Img src={staticFile(`salon-3d/${scene.kind}-${shot+1}.png`)} style={{width:"100%",height:"100%",objectFit:"cover"}}/></AbsoluteFill>
+  <AbsoluteFill style={{transform:`scale(${zoom}) translateY(${drift}px)`,filter:"saturate(1.25) contrast(1.05)"}}><Salon3D kind={scene.kind} frame={frame} shot={shot}/></AbsoluteFill>
   <AbsoluteFill style={{background:"linear-gradient(90deg,rgba(3,10,19,.72) 0%,rgba(3,10,19,.48) 38%,rgba(3,10,19,.04) 82%),linear-gradient(0deg,rgba(2,8,16,.64),transparent 48%)"}}/>
   <div style={{position:"absolute",left:92,top:64,padding:"12px 22px",borderRadius:30,background:accent,color:"#071321",fontSize:19,fontWeight:900,letterSpacing:3,boxShadow:"0 8px 28px rgba(0,0,0,.28)",transform:`translateY(${(1-enter)*-24}px)`}}>{scene.kicker}</div>
   <div style={{position:"absolute",left:100,top:205,width:scene.title.length>23?800:760,transform:`translateY(${(1-enter)*45}px)`,opacity:enter}}>
