@@ -28,7 +28,7 @@ Break-even का मतलब है वह स्तर जहाँ कमा
 
 चौथा—AI Business Analyst। अगर आप रोज़ Booking, Service Count, Average Bill और Product Usage का Record रखते हैं, तो AI से पूछ सकते हैं—कौन-सी Service ज्यादा चल रही है? किस दिन Customer कम आते हैं? कौन-सा Product जल्दी खत्म होता है? AI आपके Records को समझने में मदद कर सकता है, लेकिन गलत Data से गलत सुझाव भी मिलेंगे। इसलिए निर्णय लेने से पहले हिसाब जाँचें।
 
-और अब Surprise Strategy—AI Local Demand Scanner। इसे कोई जादुई मशीन मत समझिए। अपने इलाके के Publicly Available Salon Menus, Service Prices और Reviews देखें। फिर अपने Customer Feedback के साथ इन्हें मिलाकर AI से पूछिए—কোন Service সবাই দিচ্ছে? কোন অভিযোগ বারবার আসছে? কোন সময়ে Appointment পাওয়া কঠিন? কোন Customer Need এখনও ভালোভাবে পূরণ হচ্ছে না?
+और अब Surprise Strategy—AI Local Demand Scanner। इसे कोई जादुई मशीन मत समझिए। अपने इलाके के Publicly Available Salon Menus, Service Prices और Reviews देखें। फिर अपने Customer Feedback के साथ इन्हें मिलाकर AI से पूछिए—कौन-सी Service हर कोई दे रहा है? कौन-सी शिकायत बार-बार सामने आती है? किस समय Appointment मिलना मुश्किल होता है? कौन-सी Customer Need अभी तक अच्छी तरह पूरी नहीं हो रही?
 
 मान लीजिए आसपास के Salon में Appointment System नहीं है और लोगों को इंतज़ार करना पड़ता है। आप Booking Slots और Reminder देकर अलग अनुभव दे सकते हैं। या अगर लोग Hygiene को लेकर परेशान हैं, तो साफ-सुथरे Tools और Visible Hygiene Standards आपकी पहचान बन सकते हैं। AI आपको अवसर पहचानने में मदद करेगा, लेकिन उस समस्या को सच में हल आपको करना होगा।
 
