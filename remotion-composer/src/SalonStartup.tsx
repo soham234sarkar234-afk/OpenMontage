@@ -48,22 +48,24 @@ const Art:React.FC<{kind:string;frame:number}> = ({kind,frame}) => {
 };
 const SceneCard:React.FC<{scene:Scene}> = ({scene}) => {
  const frame=useCurrentFrame(); const {fps,durationInFrames}=useVideoConfig();
- const enter=spring({frame,fps,config:{damping:20,stiffness:65}});
- const opacity=interpolate(frame,[0,20,durationInFrames-18,durationInFrames],[0,1,1,0],{extrapolateRight:"clamp"});
- const zoom=interpolate(frame,[0,durationInFrames],[1.06,1.0]);
- const drift=Math.sin(frame/37)*10;
- return <AbsoluteFill style={{background:"linear-gradient(125deg,#06111F 0%,#0C2135 52%,#173B52 100%)",color:C.white,fontFamily:font,overflow:"hidden",opacity}}>
- <AbsoluteFill style={{opacity:.15,backgroundImage:"radial-gradient(circle at 75% 40%,#5CE1D6 0%,transparent 40%),linear-gradient(120deg,transparent 45%,rgba(255,255,255,.06) 46%,transparent 47%)"}}/>
- <div style={{position:"absolute",left:0,top:0,width:"100%",height:9,background:"linear-gradient(90deg,#5CE1D6,#FFC66D,#F18CA6)"}}/>
- <div style={{position:"absolute",left:92,top:76,fontSize:22,letterSpacing:5,color:C.cyan,fontWeight:800,opacity:enter}}>{scene.kicker}</div>
- <div style={{position:"absolute",left:92,top:178,width:710,transform:`translateY(${(1-enter)*30}px)`,opacity:enter}}>
- <div style={{fontSize:61,fontWeight:900,lineHeight:1.18,letterSpacing:-1.4,textShadow:"0 5px 24px rgba(0,0,0,.28)"}}>{scene.title}</div>
- <div style={{fontSize:29,color:C.muted,marginTop:22,lineHeight:1.45}}>{scene.subtitle}</div>
- <div style={{marginTop:38,display:"flex",flexDirection:"column",gap:18}}>{scene.bullets.map((b,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:16,fontSize:23,color:C.white,opacity:interpolate(frame,[8+i*6,24+i*6],[0,1],{extrapolateRight:"clamp"})}}><span style={{width:12,height:12,borderRadius:12,background:i===0?C.gold:C.cyan,boxShadow:"0 0 18px rgba(92,225,214,.45)"}}/>{b}</div>)}</div></div>
- <div style={{position:"absolute",right:40,top:105,width:900,height:650,transform:`perspective(1400px) rotateY(-5deg) translateY(${drift}px) scale(${zoom})`,filter:"drop-shadow(0 35px 30px rgba(0,0,0,.35))",opacity:enter}}><Art kind={scene.kind} frame={frame}/></div>
- <div style={{position:"absolute",left:92,bottom:72,padding:"13px 22px",borderRadius:30,border:"1px solid rgba(92,225,214,.45)",background:"rgba(5,18,30,.75)",fontSize:17,letterSpacing:2,color:scene.kind==="risks"?C.gold:C.cyan,fontWeight:800}}>{scene.tag}</div>
- <div style={{position:"absolute",right:92,bottom:77,fontSize:17,color:"#91A7B9",letterSpacing:2}}>AROHAN TECH  /  SALON BUSINESS</div>
- <div style={{position:"absolute",left:0,bottom:0,height:7,width:`${Math.min(100,frame/durationInFrames*100)}%`,background:C.cyan}}/>
+ const enter=spring({frame,fps,config:{damping:18,stiffness:55}});
+ const opacity=interpolate(frame,[0,16,durationInFrames-14,durationInFrames],[0,1,1,0],{extrapolateRight:"clamp"});
+ const zoom=interpolate(frame,[0,durationInFrames],[1.12,1.0]);
+ const drift=Math.sin(frame/34)*14;
+ const accent=scene.kind==="expenses"||scene.kind==="budget"?C.gold:scene.kind==="revenue"||scene.kind==="scenarios"?C.green:scene.kind==="hairstyle"||scene.kind==="booking"?C.pink:C.cyan;
+ return <AbsoluteFill style={{background:"#06111F",color:C.white,fontFamily:font,overflow:"hidden",opacity}}>
+  <AbsoluteFill style={{transform:`scale(${zoom}) translateY(${drift}px)`,filter:"saturate(1.25) contrast(1.05)"}}><Art kind={scene.kind} frame={frame}/></AbsoluteFill>
+  <AbsoluteFill style={{background:"linear-gradient(90deg,rgba(3,10,19,.94) 0%,rgba(3,10,19,.78) 38%,rgba(3,10,19,.16) 78%,rgba(3,10,19,.08) 100%),linear-gradient(0deg,rgba(2,8,16,.8),transparent 44%)"}}/>
+  <div style={{position:"absolute",left:92,top:64,padding:"12px 22px",borderRadius:30,background:accent,color:"#071321",fontSize:19,fontWeight:900,letterSpacing:3,boxShadow:"0 8px 28px rgba(0,0,0,.28)",transform:`translateY(${(1-enter)*-24}px)`}}>{scene.kicker}</div>
+  <div style={{position:"absolute",left:100,top:205,width:scene.title.length>23?800:760,transform:`translateY(${(1-enter)*45}px)`,opacity:enter}}>
+   <div style={{fontSize:scene.title.length>23?62:76,fontWeight:950,lineHeight:1.02,letterSpacing:-2.2,textShadow:"0 8px 32px rgba(0,0,0,.6)",maxWidth:800}}>{scene.title}</div>
+   <div style={{fontSize:31,color:"#F2F6FA",fontWeight:600,marginTop:26,lineHeight:1.3,maxWidth:690,textShadow:"0 4px 20px rgba(0,0,0,.8)"}}>{scene.subtitle}</div>
+  </div>
+  <div style={{position:"absolute",left:100,bottom:120,display:"flex",flexWrap:"wrap",gap:14,maxWidth:1120}}>
+   {scene.bullets.map((b,i)=><div key={i} style={{padding:"15px 22px",borderRadius:18,background:"rgba(5,19,32,.82)",border:`2px solid ${i===0?accent:"rgba(255,255,255,.28)"}`,boxShadow:"0 10px 28px rgba(0,0,0,.3)",fontSize:22,fontWeight:750,color:C.white,opacity:interpolate(frame,[12+i*8,28+i*8],[0,1],{extrapolateRight:"clamp"}),transform:`translateY(${interpolate(frame,[12+i*8,28+i*8],[24,0],{extrapolateRight:"clamp"})}px)`}}><span style={{color:accent,marginRight:10}}>✦</span>{b}</div>)}
+  </div>
+  <div style={{position:"absolute",right:84,bottom:62,fontSize:17,color:"#E7F0F6",letterSpacing:2,textShadow:"0 3px 14px #000"}}>AROHAN TECH  /  SALON BUSINESS</div>
+  <div style={{position:"absolute",left:0,bottom:0,height:8,width:`${Math.min(100,frame/durationInFrames*100)}%`,background:`linear-gradient(90deg,${accent},#FFC66D,#F18CA6)`}}/>
  </AbsoluteFill>;
 };
 export const SalonStartup:React.FC=()=>{
