@@ -16,7 +16,7 @@ async def main():
             last_error = None
             for attempt in range(3):
                 try:
-                    await edge_tts.Communicate(paragraph, voice="hi-IN-MadhurNeural", rate="-4%", volume="+0%", pitch="+0Hz").save(str(target))
+                    await edge_tts.Communicate(paragraph, voice="hi-IN-MadhurNeural", rate="+6%", volume="+0%", pitch="+2Hz").save(str(target))
                     last_error = None
                     break
                 except Exception as exc:
