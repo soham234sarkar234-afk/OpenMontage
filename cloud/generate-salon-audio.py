@@ -13,7 +13,7 @@ async def main():
         files=[]
         for i, paragraph in enumerate(paragraphs):
             target=tmp/f"part-{i:03d}.mp3"
-            await edge_tts.Communicate(paragraph, voice="hi-IN-AaravNeural", rate="-2%", volume="+0%", pitch="+0Hz").save(str(target))
+            await edge_tts.Communicate(paragraph, voice="hi-IN-MadhurNeural", rate="-4%", volume="+0%", pitch="+0Hz").save(str(target))
             files.append(target)
         silence=tmp/"pause.mp3"
         subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","anullsrc=r=24000:cl=mono","-t","0.22","-c:a","libmp3lame","-b:a","64k",str(silence)],check=True)
