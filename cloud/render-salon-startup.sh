@@ -5,7 +5,6 @@ cd "$ROOT"
 OUT="$ROOT/projects/salon-startup/renders"
 PUB="$ROOT/remotion-composer/public"
 mkdir -p "$OUT" "$PUB"
-blender -b -P "$ROOT/cloud/generate-salon-3d-assets.py"
 python -m pip install --upgrade edge-tts
 python cloud/generate-salon-audio.py
 # Original low-volume ambient bed, synthesized locally (no stock music).
