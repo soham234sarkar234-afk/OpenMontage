@@ -46,8 +46,9 @@ jobs:
       - name: Install FFmpeg and Hindi fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg blender fonts-noto-core fonts-noto-extra
+          sudo apt-get install -y ffmpeg blender libegl1 libgl1 libxkbcommon0 fonts-noto-core fonts-noto-extra
           sudo fc-cache -f
+          blender --background --factory-startup --python-expr "import bpy; print('BLENDER_SMOKE_OK', bpy.app.version_string)"
 
       - name: Install minimal Python and contract dependencies
         run: |
